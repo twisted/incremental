@@ -102,7 +102,7 @@ def _run(
     elif rc and not patch:
         existing = _existing_version(versionpath)
 
-        if existing.release_candidate:
+        if existing.release_candidate is not None:
             v = Version(
                 package,
                 existing.major,
@@ -153,7 +153,7 @@ def _run(
     else:
         existing = _existing_version(versionpath)
 
-        if existing.release_candidate:
+        if existing.release_candidate is not None:
             v = Version(package, existing.major, existing.minor, existing.micro)
         else:
             raise ValueError("You need to issue a rc before updating the major/minor")
@@ -177,7 +177,7 @@ def _run(
             content = original_content
 
             # Replace previous release_candidate calls to the new one
-            if existing.release_candidate:
+            if existing.release_candidate is not None:
                 content = content.replace(
                     existing_version_repr_bytes, version_repr_bytes
                 )

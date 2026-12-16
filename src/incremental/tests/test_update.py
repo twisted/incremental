@@ -524,6 +524,124 @@ next_released_version = "inctestpkg 1.2.3rc2"
 """,
         )
 
+    def test_rc_with_existing_rc0(self):
+        """
+        `incremental update package --rc` increments release candidate 0
+        instead of starting a new calendar release.
+        """
+        self.packagedir.child("_version.py").setContent(
+            b"""
+from incremental import Version
+__version__ = Version("inctestpkg", 1, 2, 3, release_candidate=0)
+__all__ = ["__version__"]
+"""
+        )
+        self.packagedir.child("__init__.py").setContent(
+            b"""
+from incremental import Version
+introduced_in = Version("inctestpkg", 1, 2, 3, release_candidate=0).short()
+next_released_version = "inctestpkg 1.2.3rc0"
+"""
+        )
+
+        out = []
+        _run(
+            "inctestpkg",
+            path=None,
+            newversion=None,
+            patch=False,
+            rc=True,
+            post=False,
+            dev=False,
+            create=False,
+            _date=self.date,
+            _getcwd=self.getcwd,
+            _print=out.append,
+        )
+
+        self.assertEqual(
+            self.packagedir.child("_version.py").getContent(),
+            b'''"""
+Provides inctestpkg version information.
+"""
+
+# This file is auto-generated! Do not edit!
+# Use `incremental` to change this file.
+
+from incremental import Version
+
+__version__ = Version("inctestpkg", 1, 2, 3, release_candidate=1)
+__all__ = ["__version__"]
+''',
+        )
+        self.assertEqual(
+            self.packagedir.child("__init__.py").getContent(),
+            b"""
+from incremental import Version
+introduced_in = Version("inctestpkg", 1, 2, 3, release_candidate=1).short()
+next_released_version = "inctestpkg 1.2.3rc1"
+""",
+        )
+
+    def test_full_with_rc0(self):
+        """
+        `incremental update package` finalizes a release from release
+        candidate 0 without requiring `--rc`.
+        """
+        self.packagedir.child("_version.py").setContent(
+            b"""
+from incremental import Version
+__version__ = Version("inctestpkg", 1, 2, 3, release_candidate=0)
+__all__ = ["__version__"]
+"""
+        )
+        self.packagedir.child("__init__.py").setContent(
+            b"""
+from incremental import Version
+introduced_in = Version("inctestpkg", 1, 2, 3, release_candidate=0).short()
+next_released_version = "inctestpkg 1.2.3rc0"
+"""
+        )
+
+        out = []
+        _run(
+            "inctestpkg",
+            path=None,
+            newversion=None,
+            patch=False,
+            rc=False,
+            post=False,
+            dev=False,
+            create=False,
+            _date=self.date,
+            _getcwd=self.getcwd,
+            _print=out.append,
+        )
+
+        self.assertEqual(
+            self.packagedir.child("_version.py").getContent(),
+            b'''"""
+Provides inctestpkg version information.
+"""
+
+# This file is auto-generated! Do not edit!
+# Use `incremental` to change this file.
+
+from incremental import Version
+
+__version__ = Version("inctestpkg", 1, 2, 3)
+__all__ = ["__version__"]
+''',
+        )
+        self.assertEqual(
+            self.packagedir.child("__init__.py").getContent(),
+            b"""
+from incremental import Version
+introduced_in = Version("inctestpkg", 1, 2, 3).short()
+next_released_version = "inctestpkg 1.2.3"
+""",
+        )
+
     def test_rc_with_no_rc(self):
         """
         `incremental update package --rc`, when the package is not a release
