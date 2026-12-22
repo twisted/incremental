@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, BinaryIO, Dict, Literal, Optional, Union
 
 if TYPE_CHECKING:
-    from distutils.dist import Distribution as _Distribution
+    from setuptools import Distribution as _Distribution  # type: ignore
 
 
 #

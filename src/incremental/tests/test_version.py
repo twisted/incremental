@@ -5,12 +5,15 @@
 Tests for L{incremental}.
 """
 
+import ast
 import operator
 import sys
 import unittest
+from pathlib import Path
 
 from twisted.trial.unittest import TestCase
 
+import incremental
 from incremental import IncomparableVersions, Version, _inf, getVersionString
 
 
@@ -557,3 +560,30 @@ class VersionsTests(TestCase):
         self.assertEqual(
             Version("foo", 1, 0, 0, post=2, dev=8).base(), "1.0.0.post2.dev8"
         )
+
+    def test_noDistutilsImports(self):
+        """
+        L{incremental} does not import C{distutils}, which was removed in
+        Python 3.12 (PEP 632).
+        """
+        package_dir = Path(incremental.__file__).parent
+        distutils_imports = [
+            (path.name, node.lineno)
+            for path in package_dir.rglob("*.py")
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+            if (
+                isinstance(node, ast.Import)
+                and any(
+                    alias.name == "distutils" or alias.name.startswith("distutils.")
+                    for alias in node.names
+                )
+            )
+            or (
+                isinstance(node, ast.ImportFrom)
+                and (
+                    (node.module or "") == "distutils"
+                    or (node.module or "").startswith("distutils.")
+                )
+            )
+        ]
+        self.assertEqual(distutils_imports, [])
