@@ -134,7 +134,7 @@ typing-extensions==4.15.0
     #   twisted
 userpath==1.9.2
     # via hatch
-uv==0.11.6
+uv==0.13.4
     # via hatch
 virtualenv==20.28.0
     # via hatch
