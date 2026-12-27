@@ -34,12 +34,14 @@ coverage-p==25.2.0
     # via -r requirements_tests.in
 cryptography==46.0.7
     # via secretstorage
-distlib==0.3.8
+distlib==0.4.5
     # via virtualenv
 exceptiongroup==1.2.1
     # via anyio
-filelock==3.15.4
-    # via virtualenv
+filelock==4.1.0
+    # via
+    #   python-discovery
+    #   virtualenv
 h11==0.16.0
     # via httpcore
 hatch==1.15.1
@@ -83,16 +85,17 @@ more-itertools==10.3.0
     # via
     #   jaraco-classes
     #   jaraco-functools
-packaging==26.0
+packaging==26.4
     # via
     #   build
     #   hatch
     #   hatchling
+    #   virtualenv
 pathspec==0.12.1
     # via hatchling
 pexpect==4.9.0
     # via hatch
-platformdirs==4.2.2
+platformdirs==4.12.4
     # via
     #   hatch
     #   virtualenv
@@ -106,6 +109,8 @@ pygments==2.20.0
     # via rich
 pyproject-hooks==1.1.0
     # via build
+python-discovery==1.9.16
+    # via virtualenv
 rich==13.7.1
     # via hatch
 secretstorage==3.3.3
@@ -127,16 +132,17 @@ trove-classifiers==2024.7.2
     # via hatchling
 twisted==25.5.0
     # via -r requirements_tests.in
-typing-extensions==4.15.0
+typing-extensions==4.16.0
     # via
     #   anyio
     #   cryptography
     #   twisted
+    #   virtualenv
 userpath==1.9.2
     # via hatch
 uv==0.13.4
     # via hatch
-virtualenv==20.28.0
+virtualenv==21.14.13
     # via hatch
 zipp==3.19.2
     # via importlib-metadata
