@@ -1,0 +1,1 @@
+``incremental update --rc`` now treats release candidate 0 as an existing release candidate and increments it instead of starting a new calendar release.
